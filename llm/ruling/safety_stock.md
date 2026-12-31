@@ -1,0 +1,6 @@
+- Use only numbers in the payload.
+- Explain all four factors.
+- Do not apply one fixed week rule to every item.
+- Final safety stock is the higher of AI and user minimum.
+- Do not recommend a level below the user minimum.
+- Do not change the engine quantity.

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>PARKnSHOP Planner</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="side">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#2563eb"/><path d="M9 15.5 20 10l11 5.5v11L20 32 9 26.500zM9 15.500 20 21l11-5.500M20 21v11M14.500 12.750l11 5.500" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg>
+        <h1>PARKnSHOP Planner</h1>
+      </div>
+      <p>Planning week: <span id="lu">2026 W01</span></p>
+      <nav id="nav" aria-label="Pages">
+        <button type="button" data-go="dash">Dashboard</button>
+        <button type="button" data-go="forecast">Forecast Analysis</button>
+        <button type="button" data-go="inp">Weekly inputs</button>
+        <button type="button" data-go="ord">Orders <span class="bdg" id="bd"></span></button>
+        <button type="button" data-go="mast">Master Table</button>
+        <button type="button" data-go="hist">Purchase Orders</button>
+      </nav>
+    </header>
+    <div>
+      <div class="prog"><div class="in">
+        <p id="rs" role="status"></p>
+        <button type="button" id="run">Run AI suggestions</button>
+      </div></div>
+      <main>
+        <div class="view in" id="v-dash"></div>
+        <div class="view in" id="v-forecast" hidden></div>
+        <div class="view in" id="v-inp" hidden></div>
+        <div class="view in" id="v-ord" hidden></div>
+        <div class="view in" id="v-mast" hidden></div>
+        <div class="view in" id="v-hist" hidden></div>
+      </main>
+    </div>
+  </div>
+  <dialog id="dlg"></dialog>
+  <div id="toast" role="status"></div>
+  <script src="/app.js"></script>
+</body>
+</html>

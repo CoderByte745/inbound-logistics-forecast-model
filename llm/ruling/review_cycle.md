@@ -1,0 +1,7 @@
+- One whole-week frequency per supplier.
+- No maximum interval.
+- Reject any cycle that would stock out against the final forecast.
+- More frequent means faster response, lower stock, smaller orders, more workload.
+- Less frequent means slower response, higher stock, larger orders, easier supplier minimum.
+- Container planning may be mentioned as out of scope.
+- Do not change the engine cycle.
