@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import os
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
@@ -12,9 +14,33 @@ from db.connect import connect
 from db.import_data import import_processed
 from db.plan_run import run_plan
 from db.simulate import simulate_planning_inputs
-from pipeline.paths import PROCESSED, ROOT
+from applog import setup_logging
+from pipeline.paths import DATA, FRONTEND, PROCESSED, ROOT
 
-app = FastAPI(title="PARKnSHOP Indent Planner")
+logger = setup_logging("parknshop.backend")
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    host = os.environ.get("API_HOST", "127.0.0.1")
+    port = os.environ.get("API_PORT", "8000")
+    logger.info("Backend starting")
+    logger.info("Bind address: http://%s:%s", host, port)
+    logger.info("Repo root: %s", ROOT)
+    logger.info("Data path: %s", DATA)
+    logger.info("Frontend path: %s exists=%s", FRONTEND, FRONTEND.exists())
+    logger.info("Processed forecast path: %s exists=%s", PROCESSED, PROCESSED.exists())
+    logger.info(
+        "LLM configured: base_url=%s model=%s key_set=%s",
+        bool(os.environ.get("LLM_BASE_URL")),
+        os.environ.get("LLM_MODEL", "qwen"),
+        bool(os.environ.get("LLM_API_KEY")),
+    )
+    yield
+    logger.info("Backend shutting down")
+
+
+app = FastAPI(title="PARKnSHOP Indent Planner", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -325,6 +351,7 @@ def get_inputs(kind: str):
     raise HTTPException(404, "Unknown input")
 
 
-web_dir = ROOT / "web"
-if web_dir.exists():
-    app.mount("/", StaticFiles(directory=web_dir, html=True), name="web")
+if FRONTEND.exists():
+    app.mount("/", StaticFiles(directory=FRONTEND, html=True), name="frontend")
+else:
+    logger.warning("Frontend directory missing: %s", FRONTEND)

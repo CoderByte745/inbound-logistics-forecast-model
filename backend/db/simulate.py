@@ -41,5 +41,13 @@ def simulate_planning_inputs() -> None:
 
 
 if __name__ == "__main__":
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from applog import setup_logging
+
+    logger = setup_logging("parknshop.db")
+    logger.info("Simulating DC stock, Open PO, and GIT")
     simulate_planning_inputs()
-    print("simulated DC stock, Open PO and GIT")
+    logger.info("Simulated DC stock, Open PO, and GIT")

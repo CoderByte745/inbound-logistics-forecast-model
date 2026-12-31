@@ -145,5 +145,13 @@ def import_processed() -> None:
 
 
 if __name__ == "__main__":
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from applog import setup_logging
+
+    logger = setup_logging("parknshop.db")
+    logger.info("Importing processed forecast tables")
     import_processed()
-    print("imported processed tables")
+    logger.info("Imported processed tables")

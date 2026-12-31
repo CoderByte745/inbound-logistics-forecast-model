@@ -2,9 +2,18 @@ const $ = (s) => document.querySelector(s);
 const N = (x) => (x == null || Number.isNaN(x) ? "–" : Math.round(x).toLocaleString("en-US"));
 const pct = (x) => (x == null ? "–" : `${(x * 100).toFixed(1)}%`);
 const state = { view: "dash", q: "", page: 0, item: null };
+const API_BASE =
+  location.protocol === "file:" || (location.port && location.port !== "8000")
+    ? "http://127.0.0.1:8000"
+    : "";
+
+console.info("[frontend] PARKnSHOP planner starting", {
+  ui: location.href,
+  api: API_BASE || location.origin,
+});
 
 async function api(path, opts) {
-  const res = await fetch(path, opts);
+  const res = await fetch(`${API_BASE}${path}`, opts);
   if (!res.ok) throw new Error(await res.text());
   return res.json();
 }

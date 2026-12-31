@@ -159,5 +159,13 @@ def run_plan() -> None:
 
 
 if __name__ == "__main__":
+    import sys
+    from pathlib import Path
+
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from applog import setup_logging
+
+    logger = setup_logging("parknshop.db")
+    logger.info("Running indent plan")
     run_plan()
-    print("planned")
+    logger.info("Indent plan finished")

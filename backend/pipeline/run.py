@@ -2,8 +2,13 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from datetime import datetime, timezone
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from applog import setup_logging
 from pipeline.accuracy import high_error_weeks, item_accuracy, overall_scores
 from pipeline.features import build_panel, origin_features
 from pipeline.forecast import forecast_future
@@ -12,6 +17,8 @@ from pipeline.paths import ensure_dirs, run_dir
 from pipeline.persist import persist_json, persist_run
 from pipeline.train import backtest, parse_horizons, train_final
 from pipeline.week_states import classify_week_states
+
+logger = setup_logging("parknshop.pipeline")
 
 
 def prepare(run_id: str):
@@ -66,6 +73,7 @@ def stage_accuracy(run_id: str) -> None:
 
 
 def run(stage: str, run_id: str, horizons: list[int], rounds: int, train_week: str, item: str | None) -> None:
+    logger.info("Pipeline starting stage=%s run_id=%s horizons=%s", stage, run_id, horizons)
     ensure_dirs()
     meta = {
         "run_id": run_id,
@@ -84,6 +92,7 @@ def run(stage: str, run_id: str, horizons: list[int], rounds: int, train_week: s
         stage_accuracy(run_id)
     meta["finished_at"] = datetime.now(timezone.utc).isoformat()
     persist_json(run_id, "run_meta", meta)
+    logger.info("Pipeline finished stage=%s run_id=%s", stage, run_id)
 
 
 def main(argv: list[str] | None = None) -> None:

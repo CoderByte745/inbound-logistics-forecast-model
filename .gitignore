@@ -23,12 +23,16 @@ __pycache__/
 
 # Node
 node_modules/
-web/dist/
-web/node_modules/
+frontend/dist/
+frontend/node_modules/
 .next/
+backend/mlruns/
+mlruns/
 
 # OS / IDE
 .DS_Store
 Thumbs.db
 .idea/
 .vscode/
+
+docs/
